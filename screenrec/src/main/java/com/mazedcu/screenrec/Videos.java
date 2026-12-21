@@ -32,6 +32,8 @@ public class Videos {
         public long dur, size, date;
     }
 
+    public static String lastSavedName = "Edited video";
+
     public static String fmt(long ms) {
         long s = Math.max(0, ms) / 1000;
         long h = s / 3600;
@@ -92,6 +94,7 @@ public class Videos {
     /** Copies an exported cache file into Movies/ScreenRec and returns its Uri. */
     public static Uri saveEdited(Context c, File src) throws Exception {
         String name = "ScreenRec_edit_" + new SimpleDateFormat("yyyyMMdd_HHmmss", Locale.US).format(new Date()) + ".mp4";
+        lastSavedName = name;
         InputStream in = new FileInputStream(src);
         try {
             if (Build.VERSION.SDK_INT >= 29) {
